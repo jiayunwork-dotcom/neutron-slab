@@ -27,19 +27,7 @@ func SampleFlux(points int, thicknessCm float64) []FluxPoint {
 // ProfileSummary returns the peak value, its position and the minimum value
 // of a sampled profile.
 func ProfileSummary(points []FluxPoint) (peak, peakX, minValue float64) {
-	if len(points) == 0 {
-		return 0, 0, 0
-	}
-	peak, peakX, minValue = points[0].Flux, points[0].X, points[0].Flux
-	for _, p := range points[1:] {
-		if p.Flux > peak {
-			peak, peakX = p.Flux, p.X
-		}
-		if p.Flux < minValue {
-			minValue = p.Flux
-		}
-	}
-	return peak, peakX, minValue
+	return bindPeak(points)
 }
 
 // BoundaryValues reports the first and the last samples of a profile.
