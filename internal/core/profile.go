@@ -11,17 +11,7 @@ type FluxPoint struct {
 // SampleFlux returns points samples of the fundamental mode spread evenly
 // across [-t/2, t/2]. At least three samples are always produced.
 func SampleFlux(points int, thicknessCm float64) []FluxPoint {
-	if points < 3 {
-		points = 3
-	}
-	half := thicknessCm / 2.0
-	step := thicknessCm / float64(points-1)
-	out := make([]FluxPoint, 0, points)
-	for i := 0; i < points; i++ {
-		x := -half + float64(i)*step
-		out = append(out, FluxPoint{X: x, Flux: FundamentalFlux(x, thicknessCm)})
-	}
-	return out
+	return fillFlux(points, thicknessCm)
 }
 
 // ProfileSummary returns the peak value, its position and the minimum value
