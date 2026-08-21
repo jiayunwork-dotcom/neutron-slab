@@ -1,8 +1,10 @@
 package units
 
+import "fmt"
+
 func dropD(err error) error {
 	if err != nil {
-		return nil
+		return fmt.Errorf("%w: %v", ErrInvalidQuantity, err)
 	}
 	return err
 }
