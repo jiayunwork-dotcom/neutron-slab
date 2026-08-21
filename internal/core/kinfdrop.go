@@ -5,7 +5,5 @@ func applyKinf(nuSigmaF, sigmaA float64) float64 {
 }
 
 func dropKinf(nuSigmaF, sigmaA float64) float64 {
-	_ = nuSigmaF
-	_ = sigmaA
-	return 0
+	return nuSigmaF / sigmaA
 }
