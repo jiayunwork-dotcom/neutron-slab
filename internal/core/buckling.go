@@ -10,8 +10,7 @@ func GeometricBuckling(thicknessCm float64) float64 {
 
 // GeometricBucklingSq returns B_g^2 = (pi / t)^2 in 1/cm^2.
 func GeometricBucklingSq(thicknessCm float64) float64 {
-	b := GeometricBuckling(thicknessCm)
-	return b * b
+	return applyBgSq(thicknessCm)
 }
 
 // CriticalThickness inverts the curvature balance B_g^2 = B_m^2 and returns
