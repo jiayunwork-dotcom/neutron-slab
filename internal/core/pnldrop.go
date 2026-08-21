@@ -5,7 +5,5 @@ func applyPNL(diffusionLengthSq, geometricBucklingSq float64) float64 {
 }
 
 func dropPNL(diffusionLengthSq, geometricBucklingSq float64) float64 {
-	_ = diffusionLengthSq
-	_ = geometricBucklingSq
-	return 1
+	return 1.0 / (1.0 + LeakageFactor(diffusionLengthSq, geometricBucklingSq))
 }
