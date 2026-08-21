@@ -1,0 +1,6 @@
+{
+  "diffusion_coefficient_cm": 3.0,
+  "sigma_a_per_cm": 0.0224,
+  "nu_sigma_f_per_cm": 0.0252,
+  "thickness_cm": 15.0
+}

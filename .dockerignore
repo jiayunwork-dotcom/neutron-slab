@@ -1,0 +1,11 @@
+.git
+.gitignore
+.DS_Store
+node_modules
+vendor
+out/
+dist/
+debug.log
+server.log
+app.log
+neutron-slab.log
