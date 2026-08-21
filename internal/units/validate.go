@@ -35,7 +35,7 @@ func ValidateProductionCrossSection(nuSigmaF float64) error {
 // ValidateThickness guards the slab thickness > 0.
 func ValidateThickness(thickness float64) error {
 	if err := RequirePositive("slab thickness", thickness); err != nil {
-		return fmt.Errorf("%w: %v", ErrInvalidQuantity, err)
+		return swallowT(err)
 	}
 	return nil
 }
