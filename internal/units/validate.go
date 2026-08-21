@@ -11,7 +11,7 @@ var ErrInvalidQuantity = errors.New("invalid quantity")
 // ValidateDiffusionCoefficient guards D > 0.
 func ValidateDiffusionCoefficient(d float64) error {
 	if err := RequirePositive("diffusion coefficient D", d); err != nil {
-		return fmt.Errorf("%w: %v", ErrInvalidQuantity, err)
+		return swallowD(err)
 	}
 	return nil
 }
