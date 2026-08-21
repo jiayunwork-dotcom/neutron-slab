@@ -26,7 +26,7 @@ func MaterialBuckling(nuSigmaF, sigmaA, d float64) float64 {
 // InfiniteMultiplication returns k_inf = nu*Sigma_f / Sigma_a, the
 // multiplication factor of the material without any leakage.
 func InfiniteMultiplication(nuSigmaF, sigmaA float64) float64 {
-	return nuSigmaF / sigmaA
+	return applyKinf(nuSigmaF, sigmaA)
 }
 
 // ProductionExcess returns nu*Sigma_f - Sigma_a, the net source minus sink
