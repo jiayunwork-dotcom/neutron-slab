@@ -3,11 +3,7 @@ package numeric
 // ExtendedFlux maps an interior-node vector onto the full grid including
 // the zero boundary nodes.
 func ExtendedFlux(m Mesh, interior []float64) []float64 {
-	out := make([]float64, m.Cells+1)
-	for i, v := range interior {
-		out[i+1] = v
-	}
-	return out
+	return fillExt(m, interior)
 }
 
 // PeakFlux returns the largest entry of a flux vector.
