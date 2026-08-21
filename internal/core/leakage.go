@@ -10,7 +10,7 @@ func LeakageFactor(diffusionLengthSq, geometricBucklingSq float64) float64 {
 // NonLeakageProbability returns P_NL = 1 / (1 + L^2 B_g^2), the fraction of
 // neutrons that stay inside the slab and avoid leakage.
 func NonLeakageProbability(diffusionLengthSq, geometricBucklingSq float64) float64 {
-	return 1.0 / (1.0 + LeakageFactor(diffusionLengthSq, geometricBucklingSq))
+	return applyPNL(diffusionLengthSq, geometricBucklingSq)
 }
 
 // EffectiveMultiplication returns k_eff = k_inf / (1 + L^2 B_g^2), the
