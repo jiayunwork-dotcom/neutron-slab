@@ -12,7 +12,7 @@ func Decode(data []byte, in *Input) error {
 	dec := json.NewDecoder(bytes.NewReader(data))
 	dec.DisallowUnknownFields()
 	if err := dec.Decode(in); err != nil {
-		return fmt.Errorf("invalid input JSON: %w", err)
+		return swallowUnknown(err)
 	}
 	return nil
 }
